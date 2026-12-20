@@ -3,6 +3,7 @@ from django.apps import AppConfig
 
 class GebichartConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
+    verbose_name = 'CATALOGARTE'
     name = 'gebichart'
 
     def ready(self):

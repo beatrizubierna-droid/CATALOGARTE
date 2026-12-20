@@ -1,5 +1,5 @@
 {% extends 'gebichart/workspace.html' %}{% load static %}
-{% block title %}Edificios y ubicaciones · GEBICHART{% endblock %}
+{% block title %}Edificios y ubicaciones · CATALOGARTE{% endblock %}
 {% block workspace_content %}
 <p class="eyebrow">PATRIMONIO / UBICACIONES</p>
 <div class="page-heading"><div><h1>Un lugar para cada obra</h1><p class="intro">Organiza el patrimonio por edificio, planta y espacio.</p></div>{% if perms.gebichart.add_edificio %}<a class="gch-button gch-button--primary" href="{% url 'edificio_create' %}">Añadir edificio</a>{% endif %}</div>

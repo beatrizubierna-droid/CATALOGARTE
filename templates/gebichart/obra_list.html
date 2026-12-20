@@ -1,5 +1,5 @@
 {% extends 'gebichart/workspace.html' %}{% load static %}
-{% block title %}Inventario · GEBICHART{% endblock %}
+{% block title %}Inventario · CATALOGARTE{% endblock %}
 {% block workspace_content %}
 <p class="eyebrow">COLECCIÓN / INVENTARIO</p>
 <div class="page-heading"><div><h1>Inventario de obras</h1><p class="intro">Consulta y documenta el patrimonio de tu colección.</p></div>{% if perms.gebichart.add_obra %}<a class="gch-button gch-button--primary" href="{% url 'obra_create' %}">Añadir obra</a>{% endif %}</div>

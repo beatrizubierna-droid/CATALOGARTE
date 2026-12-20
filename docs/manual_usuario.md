@@ -1,4 +1,4 @@
-# GEBICHART · Manual de usuario
+# CATALOGARTE · Manual de usuario
 
 **Gestión de bienes culturales histórico-artísticos**  
 Edición: 8 de diciembre de 2026.  
@@ -29,8 +29,8 @@ Este manual describe las funciones integradas en la aplicación: inventario, fot
 ### 1.1. Entrar y salir
 
 1. Abre la dirección de la aplicación que te facilite la persona administradora.
-2. Si el puerto de Codespaces es privado, identifica primero tu cuenta en GitHub con acceso al Codespace. Este acceso es independiente de las credenciales de GEBICHART.
-3. En la pantalla de acceso de GEBICHART, introduce tu usuario y contraseña.
+2. Si el puerto de Codespaces es privado, identifica primero tu cuenta en GitHub con acceso al Codespace. Este acceso es independiente de las credenciales de CATALOGARTE.
+3. En la pantalla de acceso de CATALOGARTE, introduce tu usuario y contraseña.
 4. Después de entrar se abre **Inicio**. Comprueba el nombre de usuario de la cabecera.
 5. Al terminar, pulsa **Cerrar sesión**, especialmente en equipos compartidos.
 
@@ -234,7 +234,7 @@ La fecha editada debe respetar el orden del historial y no ser futura. Si otra p
 
 Puedes adjuntar hasta **10 archivos por envío**, con un máximo de **20 MB por archivo** y **50 MB en conjunto**. Las fotografías tienen un límite de **40 megapíxeles**. El límite de 20 MB corresponde a los adjuntos del movimiento; la galería general de la obra mantiene su límite de 10 MB por imagen.
 
-Para adjuntar un correo, guárdalo o expórtalo desde tu programa de correo en EML o MSG. Después selecciona ese archivo. GEBICHART no se conecta a tu buzón. Si no puedes exportarlo a uno de esos formatos, puedes guardar su contenido como PDF desde el programa de correo.
+Para adjuntar un correo, guárdalo o expórtalo desde tu programa de correo en EML o MSG. Después selecciona ese archivo. CATALOGARTE no se conecta a tu buzón. Si no puedes exportarlo a uno de esos formatos, puedes guardar su contenido como PDF desde el programa de correo.
 
 ### 8.2. Descargar y conservar
 
@@ -315,7 +315,7 @@ Para dar acceso ordinario, asigna **Consulta inventario** o **Gestión inventari
 
 Si varias personas deben trabajar, utiliza cuentas individuales. Facilita a cada una su contraseña por un canal privado. Dar credenciales solo a dos personas no desactiva otras cuentas existentes: la persona administradora debe revisar qué cuentas siguen activas y qué permisos tienen, conservando el acceso administrativo necesario.
 
-Si alguien solo ve Inicio, o no ve un botón de edición, comprueba sus grupos y permisos. Después de una modificación de permisos puede cerrar sesión y volver a entrar. No hay autorregistro público de usuarios en GEBICHART.
+Si alguien solo ve Inicio, o no ve un botón de edición, comprueba sus grupos y permisos. Después de una modificación de permisos puede cerrar sesión y volver a entrar. No hay autorregistro público de usuarios en CATALOGARTE.
 
 ## 12. Ejemplo completo: préstamo, revisión y devolución
 
@@ -365,7 +365,7 @@ La combinación de datos entre Codespaces es una operación técnica. La aplicac
 
 ### 14.2. Abrir la aplicación
 
-La aplicación se utiliza a través del puerto **8000**, identificado como GEBICHART en Puertos. Pueden aparecer otros puertos del entorno de VS Code; no son necesariamente otra instancia de la aplicación.
+La aplicación se utiliza a través del puerto **8000**, identificado como CATALOGARTE en Puertos. Pueden aparecer otros puertos del entorno de VS Code; no son necesariamente otra instancia de la aplicación.
 
 Si eres la persona responsable del Codespace, ábrelo desde GitHub, espera a que cargue el editor y, en la terminal, utiliza el procedimiento de arranque del proyecto:
 
@@ -380,7 +380,7 @@ Un Codespace puede apagarse o suspenderse. Su enlace no equivale a un alojamient
 
 ### 14.3. Visibilidad y cuentas
 
-Un puerto **Private** exige acceso autorizado de GitHub además del inicio de sesión de GEBICHART. Un puerto **Public** permite que cualquiera llegue al servicio expuesto; las credenciales y permisos de GEBICHART siguen siendo necesarios para entrar a sus funciones protegidas.
+Un puerto **Private** exige acceso autorizado de GitHub además del inicio de sesión de CATALOGARTE. Un puerto **Public** permite que cualquiera llegue al servicio expuesto; las credenciales y permisos de CATALOGARTE siguen siendo necesarios para entrar a sus funciones protegidas.
 
 La visibilidad pública no limita el acceso a dos nombres de usuario por sí sola. La gestión de cuentas activas y permisos corresponde a la persona administradora. El servidor de desarrollo de Codespaces no debe confundirse con un despliegue preparado para servicio público permanente; ese alojamiento requiere configuración y operación específicas.
 

@@ -46,6 +46,13 @@ class WorkspaceTests(TestCase):
         self.assertContains(self.client.get(reverse('home')), 'Administrar usuarios')
         self.assertEqual(self.client.get(reverse('admin:index')).status_code, 200)
 
+    def test_catalogarte_brand(self):
+        response = self.client.get(reverse('login'))
+        self.assertContains(response, 'Bienvenido a CATALOGARTE')
+        self.assertNotContains(response, 'GEBICHART')
+        for asset in ('32.png', '180.png', '192.png', '512.png', 'site.webmanifest'):
+            self.assertIsNotNone(finders.find(f'catalogarte/{asset}'))
+
     def test_all_original_assets_resolve_without_changes(self):
         original = settings.BASE_DIR / 'GEBICHART_INTEGRACION_CODEX/marca_original/static'
         for source in original.rglob('*'):

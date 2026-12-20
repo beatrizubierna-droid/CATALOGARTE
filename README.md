@@ -1,12 +1,12 @@
-# GEBICHART
+# CATALOGARTE
 
 Aplicación Django 5.2 LTS para gestionar bienes culturales histórico-artísticos.
-Python 3.12 o posterior, SQLite local para desarrollo e identidad GEBICHART 3.0.
+Python 3.12 o posterior, SQLite local para desarrollo e identidad CATALOGARTE.
 
 ## Manual de usuario
 
-Consulta el [manual de usuario actualizado](docs/manual_usuario.md) o descarga su
-[versión PDF](docs/manual_usuario.pdf). Incluye instrucciones de inventario, fotografías,
+Consulta el [manual de usuario actualizado](docs/manual_usuario.md) o descarga la
+[versión PDF anterior de GEBICHART](docs/manual_usuario.pdf). Incluye instrucciones de inventario, fotografías,
 ubicaciones, movimientos, documentos, avisos de revisión, impresión y permisos.
 
 ## Funciones disponibles
@@ -123,7 +123,8 @@ búsqueda y filtros, paginación, escape de contenido, CSRF y recursos originale
 
 ## Identidad visual
 
-Los recursos se sirven directamente desde
+El símbolo y los iconos de CATALOGARTE están en `gebichart/static/catalogarte/`.
+Los recursos originales se sirven desde
 `GEBICHART_INTEGRACION_CODEX/marca_original/static/`, conservando sus bytes.
 El CSS propio está en `gebichart/static/gebichart/css/app.css`. Se utilizan Georgia,
 Segoe UI y Arial, sin fuentes propietarias. El manual de imagen corporativa se conserva intacto.

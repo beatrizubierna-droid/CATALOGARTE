@@ -1,5 +1,5 @@
 {% extends 'gebichart/workspace.html' %}
-{% block title %}{% if object %}Editar obra{% else %}Añadir obra{% endif %} · GEBICHART{% endblock %}
+{% block title %}{% if object %}Editar obra{% else %}Añadir obra{% endif %} · CATALOGARTE{% endblock %}
 {% block workspace_content %}
 <a class="back-link" href="{% if object %}{{ object.get_absolute_url }}{% else %}{% url 'obra_list' %}{% endif %}">← {% if object %}Volver a la ficha{% else %}Volver al inventario{% endif %}</a>
 <p class="eyebrow">INVENTARIO / {% if object %}EDICIÓN{% else %}ALTA DE OBRA{% endif %}</p>
