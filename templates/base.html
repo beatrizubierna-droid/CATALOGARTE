@@ -8,20 +8,20 @@
   <link rel="icon" href="{% static 'catalogarte/32.png' %}">
   <link rel="apple-touch-icon" href="{% static 'catalogarte/180.png' %}">
   <link rel="manifest" href="{% static 'catalogarte/site.webmanifest' %}">
-  <link rel="stylesheet" href="{% static 'gebichart/css/components.css' %}">
-  <link rel="stylesheet" href="{% static 'gebichart/css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'catalogarte/css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'catalogarte/css/app.css' %}">
 {% block extra_head %}{% endblock %}
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
-<header class="gch-header">
+<header class="cat-header">
   <a class="brand-link" href="{% url 'home' %}" aria-label="CATALOGARTE, inicio">
-    <img class="gch-header__logo" src="{% static 'catalogarte/192.png' %}" alt="">
-    <span class="gch-brand">CATALOG<span class="gch-brand__art">ARTE</span></span>
+    <img class="cat-header__logo" src="{% static 'catalogarte/192.png' %}" alt="">
+    <span class="cat-brand">CATALOG<span class="cat-brand__art">ARTE</span></span>
   </a>
   <span class="brand-caption">Gestión de bienes culturales<br>histórico-artísticos</span>
   {% if user.is_authenticated %}
-  <div class="account"><span>{{ user.get_username }}</span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="gch-button gch-button--secondary" type="submit">Cerrar sesión</button></form></div>
+  <div class="account"><span>{{ user.get_username }}</span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="cat-button cat-button--secondary" type="submit">Cerrar sesión</button></form></div>
   {% endif %}
 </header>
 {% block layout %}<main id="contenido" class="login-main" tabindex="-1">{% block content %}{% endblock %}</main>{% endblock %}

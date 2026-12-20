@@ -2,10 +2,10 @@ from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import path
 
-from gebichart import catalogo, movimientos, reports, views
+from catalogarte import catalogo, movimientos, reports, views
 
-admin.site.site_header = 'Administración de GEBICHART'
-admin.site.site_title = 'GEBICHART'
+admin.site.site_header = 'Administración de CATALOGARTE'
+admin.site.site_title = 'CATALOGARTE'
 admin.site.index_title = 'Gestión de obras, usuarios y permisos'
 
 urlpatterns = [

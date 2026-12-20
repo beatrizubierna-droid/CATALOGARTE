@@ -1,12 +1,14 @@
 # CATALOGARTE
 
+Esta versión inicia una base de pruebas independiente (`catalogarte.sqlite3`). La anterior queda intacta. Ejecuta las migraciones, crea los roles y registra un nuevo superusuario antes de iniciar sesión.
+
 Aplicación Django 5.2 LTS para gestionar bienes culturales histórico-artísticos.
 Python 3.12 o posterior, SQLite local para desarrollo e identidad CATALOGARTE.
 
 ## Manual de usuario
 
 Consulta el [manual de usuario actualizado](docs/manual_usuario.md) o descarga la
-[versión PDF anterior de GEBICHART](docs/manual_usuario.pdf). Incluye instrucciones de inventario, fotografías,
+[versión PDF anterior](docs/manual_usuario.pdf). Incluye instrucciones de inventario, fotografías,
 ubicaciones, movimientos, documentos, avisos de revisión, impresión y permisos.
 
 ## Funciones disponibles
@@ -64,7 +66,7 @@ bash scripts/dev.sh
 El script crea el entorno virtual si falta, instala las dependencias actualizadas,
 aplica las migraciones y prepara los
 grupos y arranca Django. Conserva los datos de SQLite existentes; no borres
-`db.sqlite3`. Detén un servidor anterior con **Ctrl+C** antes de arrancarlo.
+`catalogarte.sqlite3`. Detén un servidor anterior con **Ctrl+C** antes de arrancarlo.
 
 El script configura los hosts y orígenes de desarrollo exactos para Codespaces
 y `https://localhost:8000` / `https://127.0.0.1:8000`, manteniendo CSRF activo.
@@ -100,7 +102,7 @@ Un usuario sin permisos de inventario solo puede acceder al inicio.
   gestor de secretos del alojamiento, nunca en Git.
 - `DJANGO_ALLOWED_HOSTS`: hosts permitidos separados por comas.
 - `DJANGO_CSRF_TRUSTED_ORIGINS`: orígenes HTTPS autorizados separados por comas.
-- SQLite local: `db.sqlite3`, excluida de Git.
+- SQLite local: `catalogarte.sqlite3`, excluida de Git.
 
 Esta configuración es de desarrollo. Producción requiere servidor WSGI/ASGI,
 HTTPS, gestión de estáticos, copias de seguridad y configuración de base de datos.
@@ -114,7 +116,7 @@ python manage.py check
 python manage.py test
 python manage.py makemigrations --check --dry-run
 python manage.py collectstatic --noinput
-ruff check config gebichart manage.py
+ruff check config catalogarte manage.py
 ```
 
 GitHub Actions ejecuta esas comprobaciones en cada push y PR. Las pruebas cubren
@@ -123,10 +125,9 @@ búsqueda y filtros, paginación, escape de contenido, CSRF y recursos originale
 
 ## Identidad visual
 
-El símbolo y los iconos de CATALOGARTE están en `gebichart/static/catalogarte/`.
-Los recursos originales se sirven desde
-`GEBICHART_INTEGRACION_CODEX/marca_original/static/`, conservando sus bytes.
-El CSS propio está en `gebichart/static/gebichart/css/app.css`. Se utilizan Georgia,
+El símbolo y los iconos de CATALOGARTE están en `catalogarte/static/catalogarte/`.
+Los recursos históricos se conservan fuera de los estáticos publicados.
+El CSS propio está en `catalogarte/static/catalogarte/css/app.css`. Se utilizan Georgia,
 Segoe UI y Arial, sin fuentes propietarias. El manual de imagen corporativa se conserva intacto.
 
 Las capturas de `docs/screenshots/inventario-*`, `ficha-*` y `formulario-*`
@@ -159,7 +160,7 @@ Selecciona la miniatura para abrir el original en otra pestaña.
 
 Al actualizar, `bash scripts/dev.sh` instala Pillow y aplica la nueva migración.
 Recarga la ficha después de reiniciar el servidor. Las copias de seguridad deben
-incluir `db.sqlite3` **y** `media/`. El almacenamiento de un Codespace es de desarrollo;
+incluir `catalogarte.sqlite3` **y** `media/`. El almacenamiento de un Codespace es de desarrollo;
 para producción se necesita almacenamiento persistente y acceso privado equivalente.
 
 Las capturas `docs/screenshots/galeria-1440.jpg` y `galeria-375.jpg` muestran
@@ -277,7 +278,7 @@ personalizados deben recibir los nuevos permisos de forma explícita.
 
 ### Actualizar el Codespace conservando datos
 
-Guarda una copia de `db.sqlite3` y `media/` y detén el servidor con Ctrl+C.
+Guarda una copia de `catalogarte.sqlite3` y `media/` y detén el servidor con Ctrl+C.
 Después de integrar la PR, con el repositorio en `main` y sin cambios pendientes:
 
 ```bash
@@ -342,5 +343,5 @@ La edición, subida de adjuntos a registros existentes y revisión exigen ademá
 los adjuntos, pero no modificarlos ni completar revisiones. El script de arranque
 aplica también la migración `0005` y actualiza los permisos del grupo de gestión sin
 cambiar sus miembros. La migración añade campos y tablas conservando todos los datos.
-Las copias de seguridad deben seguir incluyendo **db.sqlite3 y media/**; esta última
+Las copias de seguridad deben seguir incluyendo **catalogarte.sqlite3 y media/**; esta última
 contiene ahora también los documentos de movimientos.

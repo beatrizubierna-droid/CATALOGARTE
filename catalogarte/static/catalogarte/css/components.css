@@ -1,0 +1,24 @@
+@import url('./tokens.css');
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--cat-font-ui);font-size:16px;line-height:1.5;color:var(--cat-text);background:var(--cat-cream)}
+h1,h2,h3,.cat-wordmark{font-family:var(--cat-font-brand);letter-spacing:-.015em}
+a{color:var(--cat-burgundy)}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--cat-focus);outline-offset:3px}
+.cat-header{display:flex;align-items:center;gap:16px;padding:16px 24px;background:#fff;border-bottom:3px solid var(--cat-gold)}
+.cat-header__logo{height:56px;width:auto;object-fit:contain}
+.cat-brand{font-family:var(--cat-font-brand);font-size:1.55rem;font-weight:700;color:#000}
+.cat-brand__art{color:var(--cat-burgundy)}
+.cat-sidebar{background:var(--cat-burgundy);color:#fff;padding:20px 14px}
+.cat-sidebar a{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;padding:11px 14px;border-radius:var(--cat-radius-sm)}
+.cat-sidebar a:hover,.cat-sidebar a[aria-current='page']{background:#fff;color:var(--cat-burgundy)}
+.cat-sidebar img{height:22px;width:22px}
+.cat-card{background:#fff;border:1px solid var(--cat-line);border-radius:var(--cat-radius-md);padding:20px;box-shadow:var(--cat-shadow)}
+.cat-button{border:1px solid transparent;border-radius:var(--cat-radius-sm);padding:10px 16px;min-height:44px;font:600 1rem var(--cat-font-ui);cursor:pointer}
+.cat-button--primary{background:var(--cat-burgundy);color:#fff}.cat-button--secondary{background:#fff;color:var(--cat-burgundy);border-color:var(--cat-burgundy)}
+.cat-button--highlight{background:var(--cat-yellow);color:#231817}
+.cat-label{display:block;margin-bottom:4px;font-weight:600}
+.cat-input{width:100%;min-height:44px;padding:9px 12px;border:1px solid #858585;border-radius:var(--cat-radius-sm);font:inherit;background:#fff}
+.cat-table{width:100%;border-collapse:collapse;background:#fff}.cat-table th{text-align:left;background:#F4F0EB}.cat-table th,.cat-table td{padding:12px;border-bottom:1px solid var(--cat-line)}
+.cat-badge{display:inline-block;border-radius:100px;padding:3px 9px;font-weight:700;font-size:.82rem;background:#EAF3EA;color:#245A24}
+@media(max-width:760px){.cat-header{padding:12px}.cat-brand{font-size:1.3rem}.cat-card{padding:14px}}
+@media(prefers-reduced-motion:no-preference){.cat-button{transition:background .16s,color .16s}}

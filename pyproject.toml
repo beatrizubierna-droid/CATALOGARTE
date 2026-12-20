@@ -1,7 +1,7 @@
 [project]
-name = "gebichart"
+name = "catalogarte"
 version = "0.1.0"
-description = "Entorno de desarrollo de gebichart"
+description = "Entorno de desarrollo de catalogarte"
 requires-python = ">=3.12"
 dependencies = ["Django>=5.2,<5.3", "Pillow>=12,<13"]
 
@@ -17,7 +17,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["config*", "gebichart*"]
+include = ["config*", "catalogarte*"]
 
 [tool.ruff.lint.per-file-ignores]
 # Django generates mutable class attributes in migrations.

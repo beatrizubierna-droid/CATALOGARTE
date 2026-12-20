@@ -357,7 +357,7 @@ Al comunicar una incidencia, indica la acción que realizabas, el código de la 
 
 ### 14.1. Dónde se conservan los datos
 
-La instalación actual utiliza una base de datos local y una carpeta de archivos. Una copia completa debe incluir **db.sqlite3** y **media/**. La base guarda los registros; media contiene fotografías de obras y documentos de movimientos. Guardar únicamente una de las dos partes no constituye una copia completa.
+La instalación actual utiliza una base de datos local y una carpeta de archivos. Una copia completa debe incluir **catalogarte.sqlite3** y **media/**. La base guarda los registros; media contiene fotografías de obras y documentos de movimientos. Guardar únicamente una de las dos partes no constituye una copia completa.
 
 Crear otro Codespace no copia automáticamente esos datos. Los cambios de código en GitHub tampoco equivalen a una copia de la base de datos y sus archivos. Antes de borrar un Codespace o migrar a otro, la persona responsable debe verificar las copias y su recuperación.
 
@@ -370,7 +370,7 @@ La aplicación se utiliza a través del puerto **8000**, identificado como CATAL
 Si eres la persona responsable del Codespace, ábrelo desde GitHub, espera a que cargue el editor y, en la terminal, utiliza el procedimiento de arranque del proyecto:
 
 ```bash
-cd /workspaces/gebichart
+cd /workspaces/catalogarte
 bash scripts/dev.sh
 ```
 

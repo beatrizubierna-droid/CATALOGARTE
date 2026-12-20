@@ -1,0 +1,21 @@
+{% extends 'catalogarte/workspace.html' %}
+{% block title %}Movimientos · CATALOGARTE{% endblock %}
+{% block workspace_content %}
+<p class="eyebrow">COLECCIÓN / MOVIMIENTOS</p>
+<h1>Movimientos de obras</h1>
+<p class="intro">Traslados, cesiones, devoluciones, restauraciones y almacenamiento. Para registrar un movimiento, abre la ficha de la obra.</p>
+<p><a class="cat-button cat-button--secondary" href="{% url 'obra_list' %}">Seleccionar obra en el inventario</a></p>
+<form method="get" class="cat-card search-form" role="search" aria-label="Buscar movimientos">
+{% if revision == 'vencida' %}<input type="hidden" name="revision" value="vencida"><p>Mostrando revisiones vencidas pendientes de realizar.</p>{% endif %}
+{% if obra_filtro %}<input type="hidden" name="obra" value="{{ obra_filtro }}">{% endif %}
+<div class="search-query"><label class="cat-label" for="q">Buscar movimientos</label><input class="cat-input" id="q" name="q" type="search" value="{{ q }}" placeholder="Obra, origen, destino o comentarios"></div>
+<div><label class="cat-label" for="tipo">Tipo de movimiento</label><select class="cat-input" id="tipo" name="tipo"><option value="">Todos los tipos</option>{% for value, label in tipos %}<option value="{{ value }}" {% if tipo == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+<button class="cat-button cat-button--primary" type="submit">Buscar</button>
+{% if q or tipo or obra_filtro or revision %}<a href="{% url 'movimiento_list' %}">Limpiar filtros</a>{% endif %}
+</form>
+<p class="results-count" role="status">{{ paginator.count }} movimiento{{ paginator.count|pluralize:'s' }}</p>
+{% if movimientos %}
+{% include 'catalogarte/_movimientos_table.html' %}
+{% if is_paginated %}<nav class="pagination" aria-label="Páginas de movimientos">{% if page_obj.has_previous %}<a class="cat-button cat-button--secondary" href="?{{ filtros }}&amp;page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}<span aria-current="page">Página {{ page_obj.number }} de {{ paginator.num_pages }}</span>{% if page_obj.has_next %}<a class="cat-button cat-button--secondary" href="?{{ filtros }}&amp;page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}</nav>{% endif %}
+{% else %}<section class="cat-card"><h2>No hay movimientos{% if q or tipo or obra_filtro or revision %} que coincidan{% endif %}</h2><p>Los movimientos se registran desde la ficha de cada obra.</p></section>{% endif %}
+{% endblock %}
